@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BackupSystem</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; background: #0b1020; color: #e9ecf5; }
+      a { color: #9ad0ff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+      .row { display:flex; gap:12px; flex-wrap: wrap; align-items: center; }
+      input[type="file"] { color: #e9ecf5; }
+      button { background: #2a6df4; border: 0; color: white; padding: 8px 12px; border-radius: 10px; cursor:pointer; }
+      button.secondary { background: rgba(255,255,255,0.10); }
+      button.danger { background: #d7373f; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.10); vertical-align: top; }
+      .muted { opacity: 0.8; }
+      .flash { padding: 10px 12px; border-radius: 10px; margin: 8px 0; }
+      .flash.ok { background: rgba(44, 160, 44, 0.20); border: 1px solid rgba(44,160,44,0.35); }
+      .flash.error { background: rgba(215, 55, 63, 0.20); border: 1px solid rgba(215,55,63,0.35); }
+      code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 8px; }
+      .pill { display:inline-block; background: rgba(255,255,255,0.10); padding: 3px 8px; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <div style="font-size: 18px; font-weight: 650;">BackupSystem</div>
+          <div class="muted">Мини‑Dropbox: шифрование + доступ по ссылке</div>
+        </div>
+        <div class="muted">Локально: <code>data/storage</code> + <code>SQLite</code></div>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </body>
+</html>
+
