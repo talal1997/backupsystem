@@ -41,3 +41,4 @@ def decrypt_bytes(ciphertext: bytes, *, key: bytes, nonce: bytes, aad: Optional[
     aesgcm = AESGCM(key)
     return aesgcm.decrypt(nonce, ciphertext, aad)
 
+

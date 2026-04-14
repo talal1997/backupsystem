@@ -57,3 +57,4 @@ def init_db(app: Flask) -> None:
 
     app.teardown_appcontext(close_db)
 
+

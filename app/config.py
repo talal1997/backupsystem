@@ -20,3 +20,4 @@ class Config:
     STORAGE_DIR: Path = DATA_DIR / "storage"
     DB_PATH: Path = DATA_DIR / "db" / "backupsystem.sqlite3"
 
+

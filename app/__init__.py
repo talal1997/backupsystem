@@ -16,3 +16,4 @@ def create_app() -> Flask:
 
     return app
 
+
